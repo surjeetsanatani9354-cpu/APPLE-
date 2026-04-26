@@ -3,129 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Win playstore redeem code</title>
+    <title>Win Rewards | Tasks & Redeem Codes</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    
     <style>
-        :root { --bg: #020617; --gold: #fbbf24; --card: rgba(30, 41, 59, 0.7); --accent: #6366f1; }
-        body { font-family: 'Outfit', sans-serif; background: var(--bg); color: white; margin: 0; overflow-x: hidden; }
-        
-        header { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; background: rgba(15,23,42,0.9); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
-        .logo { font-weight: 800; color: var(--gold); letter-spacing: 1px; }
-        .notif-trigger { position: relative; cursor: pointer; font-size: 22px; color: var(--gold); }
-        #badge { position: absolute; top: -5px; right: -5px; background: #ef4444; font-size: 10px; padding: 2px 6px; border-radius: 50%; display: none; border: 2px solid var(--bg); }
+        :root {
+            --bg: #020617;
+            --gold: #fbbf24;
+            --card: rgba(30, 41, 59, 0.7);
+            --accent: #6366f1;
+            --premium-grad: linear-gradient(105deg, #4f46e5, #db2777);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Header UI */
+        header {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .notif-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 22px;
+            color: var(--gold);
+        }
+
+        #badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            display: none;
+            border: 2px solid var(--bg);
+        }
 
         /* Full Screen Notification Overlay */
         #fullScreenNotif {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg); z-index: 2000; flex-direction: column; padding: 25px; box-sizing: border-box;
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 2000;
+            flex-direction: column;
+            padding: 25px;
+            box-sizing: border-box;
             overflow-y: auto;
         }
-        .fs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
-        
-        .notif-card {
-            background: var(--card); padding: 20px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 20px; position: relative; animation: fadeInUp 0.4s ease;
-        }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .btn-group { display: flex; gap: 10px; margin-top: 18px; }
-        .btn-n { flex: 1; padding: 14px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; text-align: center; }
-        .btn-app { background: #334155; color: white; }
-        .btn-join { background: var(--gold); color: #000; }
-        .btn-delete-local { position: absolute; top: 15px; right: 15px; color: #ef4444; background: none; border: none; cursor: pointer; font-size: 16px; }
 
-        /* Dashboard Content */
-        .container { padding: 30px 20px; max-width: 450px; margin: auto; }
-        .btn-main {
-            display: flex; justify-content: space-between; align-items: center; padding: 22px;
-            background: var(--card); border-radius: 20px; text-decoration: none; color: white;
-            margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); font-weight: 700; transition: 0.3s;
+        .fs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
         }
-        .btn-main:hover { transform: translateY(-3px); border-color: var(--gold); }
-        .btn-main.premium { background: linear-gradient(105deg, #4f46e5, #db2777); }
+
+        .notif-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn-n {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-back { background: #334155; color: white; }
+        .btn-join { background: var(--gold); color: #000; }
+
+        .btn-delete-local {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Floating Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background: linear-gradient(105deg, #4f46e5, #a855f7);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 999;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Dashboard Main Content */
+        .container {
+            padding: 30px 20px;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .btn-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px;
+            background: var(--card);
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .btn-main.premium {
+            background: var(--premium-grad);
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="logo">COMPLETE  EASY TASK  AND WIN REDEEM CODE </div>
+    <div class="logo">EASY TASKS • WIN REWARDS</div>
     <div class="notif-trigger" onclick="openNotifs()">
         <i class="fas fa-bell"></i>
         <span id="badge">0</span>
     </div>
 </header>
 
+<a href="#" id="floatingBtn" class="floating-btn" target="_blank">
+    <i class="fas fa-download"></i>
+    <span id="fText">Download App</span>
+</a>
+
 <div id="fullScreenNotif">
     <div class="fs-header">
-        <h2 style="margin:0; font-size: 24px;">Notification</h2>
+        <h2 style="margin:0; font-size: 24px;">Inbox</h2>
         <i class="fas fa-times" style="font-size: 28px; cursor: pointer;" onclick="closeNotifs()"></i>
     </div>
     <div id="notifList"></div>
 </div>
 
 <div class="container" id="buttonContainer">
-    <p style="text-align:center; color:#64748b;">...?.......?....?..</p>
+    <p style="text-align:center; color:#64748b;">Connecting to server...</p>
 </div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-    const firebaseConfig = { apiKey: "AIzaSyDnM9ry5JreqjRXqQVUSiaBzudXuaAF-QI", databaseURL: "https://send-message-b178e-default-rtdb.asia-southeast1.firebasedatabase.app" };
+    const firebaseConfig = { 
+        apiKey: "AIzaSyDnM9ry5JreqjRXqQVUSiaBzudXuaAF-QI", 
+        databaseURL: "https://send-message-b178e-default-rtdb.asia-southeast1.firebasedatabase.app" 
+    };
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Filter Logic: Join Date & Deleted IDs
+    // --- USER LOCAL STATE ---
     if(!localStorage.getItem('join_date')) localStorage.setItem('join_date', Date.now());
     const joinDate = parseInt(localStorage.getItem('join_date'));
     let localDeleted = JSON.parse(localStorage.getItem('deleted_notifs')) || [];
 
+    // --- NOTIFICATION SYSTEM ---
     window.openNotifs = () => {
         document.getElementById('fullScreenNotif').style.display = 'flex';
         localStorage.setItem('last_check', Date.now());
         renderNotifs();
     };
+
     window.closeNotifs = () => {
         document.getElementById('fullScreenNotif').style.display = 'none';
-        updateBadgeDisplay();
+        updateBadge();
     };
 
-    // Render Notifications
     let globalNotifs = [];
     onValue(ref(db, 'notif_history'), (snap) => {
         globalNotifs = snap.exists() ? Object.entries(snap.val()) : [];
         renderNotifs();
-        updateBadgeDisplay();
+        updateBadge();
     });
 
     function renderNotifs() {
         const list = document.getElementById('notifList');
         list.innerHTML = "";
-        const activeNotifs = globalNotifs.filter(([key, n]) => n.id > joinDate && !localDeleted.includes(key)).reverse();
-
-        if(activeNotifs.length === 0) {
-            list.innerHTML = "<p style='text-align:center; color:#64748b; margin-top:50px;'>No alerts yet.</p>";
+        
+        // Only show notifications newer than join date and not deleted by user
+        const active = globalNotifs.filter(([key, n]) => n.id > joinDate && !localDeleted.includes(key)).reverse();
+        
+        if(active.length === 0) {
+            list.innerHTML = "<p style='text-align:center; color:#64748b; margin-top:50px;'>No new alerts.</p>";
             return;
         }
 
-        activeNotifs.forEach(([key, n]) => {
+        active.forEach(([key, n]) => {
             const card = document.createElement('div');
             card.className = 'notif-card';
             card.innerHTML = `
                 <button class="btn-delete-local" onclick="removeLocal('${key}')"><i class="fas fa-trash"></i></button>
-                <div style="color:var(--gold); font-weight:800; font-size:12px; text-transform:uppercase; margin-bottom:8px;">Notification</div>
-                <div style="font-size:15px; line-height:1.4;">${n.message}</div>
+                <div style="color:var(--gold); font-weight:800; font-size:12px; margin-bottom:8px;">NEW NOTIFICATION</div>
+                <div style="font-size:14px; line-height:1.4;">${n.message}</div>
                 <div class="btn-group">
-                    <button class="btn-n btn-app" onclick="closeNotifs()">CHECK</button>
-                    <a href="${n.targetLink}" target="_blank" class="btn-n btn-join">OPEN GAME </a>
+                    <button class="btn-n btn-back" onclick="closeNotifs()">CHECK</button>
+                    <a href="${n.targetLink}" target="_blank" class="btn-n btn-join">OPEN GAME</a>
                 </div>
             `;
             list.appendChild(card);
         });
     }
 
-    function updateBadgeDisplay() {
+    function updateBadge() {
         const lastCheck = parseInt(localStorage.getItem('last_check') || 0);
         const count = globalNotifs.filter(([key, n]) => n.id > joinDate && n.id > lastCheck && !localDeleted.includes(key)).length;
         const b = document.getElementById('badge');
@@ -133,36 +294,61 @@
         b.style.display = count > 0 ? 'block' : 'none';
     }
 
-    window.removeLocal = (key) => {
-        localDeleted.push(key);
+    window.removeLocal = (k) => {
+        localDeleted.push(k);
         localStorage.setItem('deleted_notifs', JSON.stringify(localDeleted));
         renderNotifs();
-        updateBadgeDisplay();
+        updateBadge();
     };
 
-    // Load Buttons
+    // --- FLOATING BUTTON LOGIC ---
+    onValue(ref(db, 'floating_button'), (snap) => {
+        const data = snap.val();
+        const fBtn = document.getElementById('floatingBtn');
+        if (data && data.active){
+            fBtn.style.display = 'flex';
+            fBtn.href = data.link;
+            document.getElementById('fText').innerText = data.name;
+        } else {
+            fBtn.style.display = 'none';
+        }
+    });
+
+    // --- DASHBOARD BUTTONS (REDIRECT FIX) ---
     onValue(ref(db, 'app_links'), (snap) => {
         const container = document.getElementById('buttonContainer');
         container.innerHTML = "";
         const data = snap.val();
+        
         if(data) {
             Object.keys(data).forEach(k => {
                 const b = data[k];
                 const btn = document.createElement('a');
+                
                 btn.className = `btn-main ${b.isPremium ? 'premium' : ''}`;
-                btn.href = b.isPremium ? "#" : b.url;
-                if(!b.isPremium) btn.target = "_blank";
-                btn.onclick = () => { if(b.isPremium) alert("COMMING SOON "); };
-                btn.innerHTML = `<span>${b.name}</span><i class="fas ${b.isPremium ? 'fa-lock' : 'fa-chevron-right'}"></i>`;
+                
+                if (b.isPremium) {
+                    btn.href = "javascript:void(0)";
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        alert("🔒 COMING SOON - Only for Premium Users!");
+                    };
+                } else {
+                    // This ensures direct redirection works
+                    btn.href = b.url; 
+                    btn.target = "_blank";
+                    btn.rel = "noopener noreferrer";
+                }
+
+                btn.innerHTML = `
+                    <span>${b.name || 'Task Slot'}</span>
+                    <i class="fas ${b.isPremium ? 'fa-lock' : 'fa-chevron-right'}"></i>
+                `;
                 container.appendChild(btn);
             });
         }
     });
 
-    // Register Service Worker
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js');
-    }
 </script>
 </body>
-</html>            
+</html>
